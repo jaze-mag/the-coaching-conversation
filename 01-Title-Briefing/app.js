@@ -2,7 +2,8 @@
 
 const BASE_WIDTH = 1280;
 const BASE_HEIGHT = 720;
-const SCREEN_ENTRANCE = 800;
+const TITLE_ENTRANCE = 800;
+const BRIEFING_ENTRANCE = 350;
 const LOADING_ENTRANCE = 400;
 const LOADING_TOTAL = 5000;
 const LOADING_FADE = 800;
@@ -26,10 +27,6 @@ const briefingHeading = document.querySelector("#briefing-heading");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const testMode = window.parent === window ||
   new URLSearchParams(window.location.search).get("mode") === "test";
-
-const briefingArtworkReady = Promise.allSettled(
-  Array.from(briefing.querySelectorAll("img"), img => img.decode())
-);
 
 let screen = "initializing";
 
@@ -78,14 +75,13 @@ function sendCommand() {
 async function showBriefing() {
   if (screen !== "title") return;
   screen = "briefing";
-  await briefingArtworkReady;
   briefing.hidden = false;
   briefing.inert = false;
   briefingHeading.focus({ preventScroll: true });
   title.inert = true;
 
   if (!reducedMotion.matches) {
-    const options = { duration: SCREEN_ENTRANCE, easing: "ease-in-out" };
+    const options = { duration: BRIEFING_ENTRANCE, easing: "ease-in-out" };
     const entrance = briefing.animate([{ opacity: 0 }, { opacity: 1 }], options);
     briefingContent.animate(
       [{ transform: "translateY(5px)" }, { transform: "translateY(0)" }],
@@ -158,7 +154,7 @@ async function revealTitle() {
   scaleCanvas();
   const entrance = reducedMotion.matches ? null : title.animate(
     [{ opacity: 0 }, { opacity: 1 }],
-    { duration: SCREEN_ENTRANCE, easing: "ease-in-out", fill: "backwards" }
+    { duration: TITLE_ENTRANCE, easing: "ease-in-out", fill: "backwards" }
   );
   canvas.removeAttribute("data-initializing");
   if (entrance) await entrance.finished;
