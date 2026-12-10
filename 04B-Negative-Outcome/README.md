@@ -9,7 +9,7 @@
 | --- | --- |
 | `WebAction` equals `OpenCoach` | Show Maria's coaching layer on this slide. |
 | `WebAction` equals `RetryConversation` | Jump to the simulation or retry slide, where the project handles resetting and restarting Sofia's session. |
-| `WebAction` equals `Continue` | Jump to the conclusion slide. |
+| `WebAction` equals `FinishExperience` | Complete the experience from this outcome slide after the web object displays the conclusion. |
 
 3. Keep the base slide and web object instance loaded while Maria's layer is open. Set the layer to prevent learners from clicking the base layer. On every path that closes Maria's layer, set `WebAction` to an empty string immediately before hiding the layer. This lets the next **Coaching with Maria** click change the variable again. Clear `WebAction` on entry to the outcome slides and on the retry and conclusion destinations after their jump triggers have run.
 4. Publish to Web or LMS and test the published player. The imported web object needs same-origin access to a Storyline ancestor exposing `GetPlayer()`. Verify the actual Storyline routes, Maria layer, and simulation reset in the published course.
@@ -18,7 +18,7 @@
 
 Open `index.html` in a browser. If the browser blocks local files, run `python -m http.server 8000` from the extracted full package and open this outcome folder through the server. For standalone testing inside an iframe, use `index.html?mode=test`.
 
-Each button logs its command and dispatches a `coaching:web-action` event with `detail = { variable: "WebAction", value: "<command>" }`. **Coaching with Maria** leaves the slide visible and can be selected again. **Retry Conversation** fades to black. **Continue** fades to black and opens the sibling `05-Conclusion` folder in standalone mode. Use the full package to test this path locally. Reload to replay the outcome. With reduced motion enabled, the entrance and exit skip the animated fades and movement. The muted Sofia video still loops.
+Coaching and Retry log their commands and dispatch a `coaching:web-action` event with `detail = { variable: "WebAction", value: "<command>" }`. **Coaching with Maria** leaves the slide visible and can be selected again. **Retry Conversation** fades to black. **Continue** fades to black and opens the sibling `05-Conclusion` folder in the same web object, including when embedded. Continue does not write a Storyline variable. Use the full package to test this path locally. Reload to replay the outcome. With reduced motion enabled, the entrance and exit skip the animated fades and movement. The muted Sofia video still loops.
 
 
 ## Outcome pill sound timing

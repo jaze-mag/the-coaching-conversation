@@ -7,8 +7,8 @@
   const pages = new URL("https://jaze-mag.github.io/the-coaching-conversation/");
   const commands = new Map([
     ["01-Title-Briefing", new Set(["StartConversation"])],
-    ["04A-Positive-Outcome", new Set(["OpenCoach", "RetryConversation", "Continue"])],
-    ["04B-Negative-Outcome", new Set(["OpenCoach", "RetryConversation", "Continue"])],
+    ["04A-Positive-Outcome", new Set(["OpenCoach", "RetryConversation", "FinishExperience"])],
+    ["04B-Negative-Outcome", new Set(["OpenCoach", "RetryConversation", "FinishExperience"])],
     ["05-Conclusion", new Set(["FinishExperience"])]
   ]);
 

@@ -140,10 +140,13 @@ async function handleAction(event) {
     await fade.finished;
   }
   video.pause();
-  sendCommand(command);
-  if (testMode && command === "Continue") {
-    window.location.assign("../05-Conclusion/index.html?mode=test");
+  if (command === "Continue") {
+    const conclusion = new URL("../05-Conclusion/index.html", window.location.href);
+    if (testMode) conclusion.searchParams.set("mode", "test");
+    window.location.assign(conclusion);
+    return;
   }
+  sendCommand(command);
 }
 
 window.addEventListener("resize", scaleCanvas);
