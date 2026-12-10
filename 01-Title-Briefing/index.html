@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Coaching Conversation</title>
+  <style>html { background: #000; }</style>
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="../storyline-web-object.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="canvas" data-initializing>
+    <section id="title-screen" class="screen" aria-labelledby="title-heading">
+      <div class="grid" aria-hidden="true"></div>
+      <img class="ring ring-outer" src="assets/outer-ring.svg" alt="" draggable="false">
+      <img class="ring ring-inner" src="assets/inner-ring.svg" alt="" draggable="false">
+      <img class="bridge" src="assets/bridge.png" alt="" fetchpriority="high" draggable="false">
+      <p class="series">LEADERSHIP SERIES</p>
+      <p class="eyebrow">THE ART OF LEADING</p>
+      <h1 id="title-heading">The Coaching<br>Conversation.</h1>
+      <div class="accent-rule" aria-hidden="true"></div>
+      <p class="tagline">A difficult conversation.<br>A chance to build trust.</p>
+      <button id="begin" class="action action--terracotta" type="button">Begin experience <span aria-hidden="true">→</span></button>
+      <p class="title-note">IMMERSIVE AI VOICE SIMULATION</p>
+    </section>
+
+    <section id="briefing-screen" class="screen" aria-labelledby="briefing-heading" hidden inert>
+      <div class="briefing-content">
+        <header class="briefing-header">
+          <p>THE COACHING CONVERSATION</p>
+        </header>
+        <figure class="profile">
+          <img src="assets/sofia.png" alt="" draggable="false">
+          <figcaption>Sofia  ·  Employee</figcaption>
+        </figure>
+        <h1 id="briefing-heading" tabindex="-1">Before you begin</h1>
+        <p class="promotion">You’ve just been promoted to manager.</p>
+        <section class="card facts" aria-labelledby="facts-heading">
+          <h2 id="facts-heading">WHAT YOU KNOW</h2>
+          <p class="deadline-count">03</p>
+          <p class="deadline-label">Missed deadlines</p>
+          <p class="engagement">An employee who has recently shown signs of disengagement.</p>
+        </section>
+        <section class="card goal" aria-labelledby="goal-heading">
+          <h2 id="goal-heading">YOUR GOAL</h2>
+          <img class="goal-target" src="assets/goal-target.svg" width="84" height="84" alt="" draggable="false">
+          <p class="goal-primary">Lead a productive coaching conversation.</p>
+          <p class="goal-secondary">Ask open-ended questions, address performance with empathy, and agree on specific next steps.</p>
+        </section>
+        <footer class="briefing-footer">
+          <p>You’ll speak directly with Sofia using your microphone.</p>
+          <button id="start" class="action action--charcoal" type="button">Start conversation</button>
+        </footer>
+      </div>
+    </section>
+
+    <section id="loading-screen" class="screen" aria-labelledby="loading-heading" hidden>
+      <div class="meeting-icon" aria-hidden="true">
+        <div class="loading-ring"></div>
+        <div class="camera-icon"></div>
+      </div>
+      <div class="loading-copy">
+        <h2 id="loading-heading">Connecting with Sofia…</h2>
+        <p>Preparing your conversation</p>
+      </div>
+      <div class="loading-progress" aria-hidden="true">
+        <div class="loading-progress-fill"></div>
+      </div>
+    </section>
+    <p id="status" class="visually-hidden" role="status"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Coaching Conversation — Positive Outcome</title>
+  <style>html { background: #000; }</style>
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sofia.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../storyline-web-object.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="canvas" data-outcome="positive" data-initializing>
+    <header class="brand">THE COACHING CONVERSATION</header>
+    <section class="intro" aria-labelledby="outcome-heading">
+      <h1 id="outcome-heading">A productive conversation.</h1>
+      <p>Your approach helped rebuild trust.</p>
+    </section>
+    <section class="outcome-card" aria-labelledby="card-heading">
+      <p class="outcome-status">POSITIVE OUTCOME</p>
+      <h2 id="card-heading">Sofia feels heard.</h2>
+      <p class="summary">Sofia shared her concerns. You agreed on a realistic improvement plan and clear expectations.</p>
+      <div class="reflection">
+        <p class="reflection-label">REFLECT ON YOUR CONVERSATION</p>
+        <p class="reflection-copy">Chat with Maria about what went well and what to improve.</p>
+      </div>
+    </section>
+    <video class="outcome-video" aria-label="Sofia engaged and working at her desk" width="396" height="528"
+      src="assets/sofia.mp4" poster="assets/sofia.png" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+    <footer class="outcome-footer">
+      <p>Choose your next step.</p>
+      <nav class="actions" aria-label="Next steps" inert>
+        <button class="action action--secondary" type="button" data-command="OpenCoach">Coaching with Maria</button>
+        <button class="action action--outlined" type="button" data-command="RetryConversation">Retry Conversation</button>
+        <button class="action action--charcoal" type="button" data-command="Continue">Continue</button>
+      </nav>
+    </footer>
+    <div class="black-overlay" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
